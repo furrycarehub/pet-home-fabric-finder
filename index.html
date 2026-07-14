@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare 16 pet-home fabrics by cleanability, hair release, claw resistance, care method, and best use.">
+  <title>Pet-Home Fabric Finder</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18312c;
+      --muted: #5e6e68;
+      --paper: #fbfdfb;
+      --panel: #ffffff;
+      --line: #dce7e2;
+      --brand: #17745f;
+      --brand-dark: #0d5142;
+      --soft: #eaf6f1;
+      --warn: #fff5dc;
+      --warn-line: #e8c76f;
+      --shadow: 0 12px 36px rgba(24, 49, 44, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #edf8f3 0, var(--paper) 360px);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--brand-dark); }
+    button, input, select { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+
+    header { padding: 64px 0 34px; }
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 11px;
+      border: 1px solid #a9d1c4;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      color: var(--brand-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 16px 0 10px; font-size: clamp(2.25rem, 6vw, 4.6rem); line-height: .98; letter-spacing: -.055em; }
+    .lede { max-width: 760px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .header-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .header-meta span { padding: 8px 11px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: .86rem; }
+
+    .quick {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, .65fr);
+      gap: 12px;
+      margin: 8px 0 26px;
+    }
+    .quick > div { min-height: 116px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .quick .callout { background: var(--brand-dark); color: white; }
+    .quick h2, .quick p { margin: 0; }
+    .quick h2 { margin-bottom: 8px; font-size: 1.05rem; }
+    .quick p { color: inherit; opacity: .9; font-size: .91rem; }
+    .big { display: block; margin-bottom: 2px; color: var(--brand); font-size: 1.85rem; font-weight: 900; line-height: 1; }
+
+    .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+    .controls { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) auto; gap: 10px; padding: 18px; background: #f5faf7; border-bottom: 1px solid var(--line); }
+    label { display: grid; gap: 5px; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    input, select, button { min-height: 43px; border: 1px solid #bed1c9; border-radius: 10px; background: white; color: var(--ink); }
+    input, select { width: 100%; padding: 0 11px; }
+    input:focus, select:focus, button:focus-visible { outline: 3px solid #b9ead9; outline-offset: 1px; }
+    .reset { align-self: end; padding: 0 16px; cursor: pointer; color: var(--brand-dark); font-weight: 800; }
+    .reset:hover { background: var(--soft); }
+    .status { display: flex; justify-content: space-between; gap: 14px; padding: 12px 18px; color: var(--muted); font-size: .86rem; }
+
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 1080px; border-collapse: collapse; }
+    th, td { padding: 14px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; z-index: 2; background: #eef7f3; color: #31564c; font-size: .73rem; letter-spacing: .04em; text-transform: uppercase; }
+    tbody tr:hover { background: #fbfefc; }
+    td { font-size: .88rem; }
+    .name { min-width: 168px; font-weight: 850; }
+    .name small { display: block; margin-top: 3px; color: var(--muted); font-weight: 500; }
+    .score { display: inline-grid; place-items: center; min-width: 42px; height: 30px; padding: 0 8px; border-radius: 9px; background: var(--soft); color: var(--brand-dark); font-weight: 900; }
+    .stars { white-space: nowrap; color: #d3a025; letter-spacing: 1px; }
+    .stars .off { color: #d8dfdc; }
+    .tag { display: inline-block; margin: 0 4px 4px 0; padding: 3px 7px; border-radius: 999px; background: #edf3f0; color: #3f5d55; font-size: .73rem; white-space: nowrap; }
+    .wash-yes { background: #e6f6ed; color: #17613d; }
+    .wash-some { background: #fff4d6; color: #755500; }
+    .wash-no { background: #f8e8e8; color: #843a3a; }
+    .empty { padding: 34px; text-align: center; color: var(--muted); }
+
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0; }
+    .card { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+    .card h2 { margin: 0 0 9px; font-size: 1.14rem; }
+    .card p, .card li { color: var(--muted); font-size: .9rem; }
+    .card ul { margin: 10px 0 0; padding-left: 19px; }
+    .warning { background: var(--warn); border-color: var(--warn-line); }
+    .trouble { grid-column: 1 / -1; }
+    .trouble-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .trouble-grid div { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfc; }
+    .trouble-grid strong { display: block; margin-bottom: 5px; }
+    .trouble-grid p { margin: 0; }
+
+    footer { padding: 6px 0 46px; color: var(--muted); font-size: .82rem; }
+    footer p { margin: 8px 0; }
+
+    @media (max-width: 900px) {
+      .quick { grid-template-columns: 1fr 1fr; }
+      .quick .callout { grid-column: 1 / -1; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls label:first-child { grid-column: 1 / -1; }
+      .reset { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      header { padding-top: 42px; }
+      .quick, .notes, .trouble-grid, .controls { grid-template-columns: 1fr; }
+      .quick .callout, .controls label:first-child, .trouble { grid-column: auto; }
+      .status { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <span class="eyebrow">Interactive quick-reference</span>
+    <h1>Pet-Home Fabric Finder</h1>
+    <p class="lede">Compare common bedding, throw, upholstery, cover, and rug materials by cleanability, hair release, claw resistance, typical care, and practical watch-outs.</p>
+    <div class="header-meta">
+      <span>16 materials</span><span>5 filter controls</span><span>No product sponsorships</span><span>Mobile-friendly</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="quick" aria-label="Quick reference">
+      <div class="callout">
+        <h2>Quick reference</h2>
+        <p>For heavy shedding, start with a tight, smooth weave. For frequent accidents, prioritize removable machine-washable covers. For persistent chewers, no loose textile should be treated as safe unsupervised bedding.</p>
+      </div>
+      <div><span class="big">5/5</span><p>Top hair-release rating: canvas, denim, microfiber, and wipe-clean vinyl.</p></div>
+      <div><span class="big">Label first</span><p>Fiber names do not guarantee a wash method; backing and finish can change care.</p></div>
+      <div><span class="big">No heat</span><p>Plush synthetics usually keep their pile best with low or no heat.</p></div>
+    </section>
+
+    <section class="tool" aria-labelledby="finder-title">
+      <h2 id="finder-title" style="position:absolute;left:-9999px">Fabric comparison finder</h2>
+      <div class="controls">
+        <label>Search
+          <input id="search" type="search" placeholder="Material, use, concern…" autocomplete="off">
+        </label>
+        <label>Best use
+          <select id="useFilter">
+            <option value="all">All uses</option>
+            <option value="Bedding">Bedding</option>
+            <option value="Throws">Throws</option>
+            <option value="Upholstery">Upholstery</option>
+            <option value="Covers">Protective covers</option>
+            <option value="Rugs">Rugs</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="priorityFilter">
+            <option value="all">All priorities</option>
+            <option value="Shedding">Heavy shedding</option>
+            <option value="Claws">Claw resistance</option>
+            <option value="Accidents">Easy accident cleanup</option>
+            <option value="Comfort">Soft comfort</option>
+          </select>
+        </label>
+        <label>Machine wash
+          <select id="washFilter">
+            <option value="all">Any care method</option>
+            <option value="Yes">Typically yes</option>
+            <option value="Sometimes">Sometimes / removable only</option>
+            <option value="No">Usually no</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sortBy">
+            <option value="score">Overall score</option>
+            <option value="hair">Hair release</option>
+            <option value="claw">Claw resistance</option>
+            <option value="clean">Cleaning ease</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <button class="reset" id="reset" type="button">Reset</button>
+      </div>
+      <div class="status" aria-live="polite">
+        <span id="resultCount">Showing 16 of 16 materials</span>
+        <span>Ratings: 1 = difficult · 5 = strong/easy</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Material</th><th>Overall</th><th>Hair release</th><th>Claw resistance</th><th>Cleaning</th><th>Machine wash?</th><th>Typical care</th><th>Best uses</th><th>Watch-outs</th>
+            </tr>
+          </thead>
+          <tbody id="fabricRows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden>No materials match those filters. Reset or broaden one selection.</div>
+    </section>
+
+    <section class="notes">
+      <article class="card">
+        <h2>How the ratings work</h2>
+        <p>The three 1–5 ratings are comparative editorial assessments for normal household use—not laboratory performance claims. “Overall” averages hair release, claw resistance, and cleaning ease. Construction, backing, finish, seam quality, and the individual pet can change real-world performance.</p>
+        <ul>
+          <li><strong>Hair release:</strong> how readily loose hair can be brushed, vacuumed, or wiped away.</li>
+          <li><strong>Claw resistance:</strong> preference for tight, non-looped surfaces that are less prone to snagging.</li>
+          <li><strong>Cleaning:</strong> ease of routine debris, stain, and odor management.</li>
+        </ul>
+      </article>
+      <article class="card warning">
+        <h2>Safety boundary</h2>
+        <p>“Pet-friendly” here means practical to maintain around pets; it does not mean edible, chew-proof, or medically certified. Match bedding to chewing habits, supervise animals that mouth fabric, remove damaged items, and contact a veterinarian promptly if material is swallowed or a pet becomes unwell.</p>
+      </article>
+      <article class="card trouble">
+        <h2>Fast troubleshooting</h2>
+        <div class="trouble-grid">
+          <div><strong>Hair is embedded</strong><p>Loosen with a rubber brush or vacuum upholstery tool before washing. Do not overload the washer with hair-covered pieces.</p></div>
+          <div><strong>Plush pile is matted</strong><p>Check the label, air-dry, then gently lift dry fibers with a wide-tooth comb or soft brush.</p></div>
+          <div><strong>Odor remains</strong><p>Repeat label-safe cleaning and use a pet-waste enzymatic product where approved. Do not mask persistent soil with fragrance alone.</p></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><strong>Source note:</strong> Faux-fur composition, pet-use cautions, and basic cold-wash/air-dry guidance were compiled from and expanded on this <a href="https://furrycarehub.com/faux-rabbit-fur/">faux rabbit fur safety and cleaning guide</a>.</p>
+    <p><strong>Additional safety references:</strong> <a href="https://www.humanesociety.org/resources/crate-training-101">Humane Society crate bedding guidance</a> · <a href="https://www.humanesociety.org/resources/how-remove-pet-stains-and-odors">Humane Society stain and odor guidance</a> · <a href="https://www.aspca.org/pet-care/aspca-poison-control/poisonous-household-products">ASPCA household-product precautions</a></p>
+    <p>Always follow the sewn-in care label and the manufacturer’s instructions. Updated July 2026.</p>
+  </footer>
+
+  <script>
+    const fabrics = [
+      {name:"Faux rabbit fur", build:"Short, dense polyester/acrylic/modacrylic pile", hair:2, claw:2, clean:3, wash:"Sometimes", care:"Cold gentle wash if labeled; mild detergent; air-dry; brush dry pile", uses:["Bedding","Throws","Rugs"], priorities:["Comfort"], concern:"Dense pile traps hair; heat can deform fibers; supervise chewers."},
+      {name:"Faux sherpa", build:"Looped or curly synthetic pile, usually polyester", hair:2, claw:2, clean:4, wash:"Yes", care:"Cold gentle wash; air-dry or label-approved low heat", uses:["Bedding","Throws"], priorities:["Comfort"], concern:"Loops hold hair and may catch claws; pile can mat."},
+      {name:"Polar fleece", build:"Knitted polyester with brushed surface", hair:3, claw:3, clean:5, wash:"Yes", care:"Cold or warm wash per label; low/no heat; skip softener where directed", uses:["Bedding","Throws","Covers"], priorities:["Accidents","Comfort"], concern:"Can pill; damaged edges invite chewing."},
+      {name:"Minky plush", build:"Short knitted polyester pile", hair:2, claw:2, clean:4, wash:"Yes", care:"Cold gentle wash; mild detergent; air-dry or no-heat tumble", uses:["Bedding","Throws"], priorities:["Comfort"], concern:"Fine pile holds hair; heat may flatten or melt texture."},
+      {name:"Microfiber upholstery", build:"Very fine, tightly woven synthetic fibers", hair:5, claw:4, clean:4, wash:"Sometimes", care:"Vacuum; treat by upholstery cleaning code; wash removable covers only if labeled", uses:["Upholstery","Covers"], priorities:["Shedding","Claws","Accidents"], concern:"Cleaner choice depends on S/W/WS/X code; oily marks can show."},
+      {name:"Microsuede", build:"Brushed microfiber made to resemble suede", hair:4, claw:4, clean:4, wash:"Sometimes", care:"Vacuum; spot clean by code; gently restore nap after drying", uses:["Upholstery","Covers"], priorities:["Shedding","Claws","Accidents"], concern:"Wrong solvent/water choice can ring or stiffen the nap."},
+      {name:"Tightly woven canvas", build:"Heavy plain weave, commonly cotton or blend", hair:5, claw:5, clean:4, wash:"Sometimes", care:"Vacuum or brush; wash removable covers per label; reshape and air-dry", uses:["Bedding","Covers","Upholstery"], priorities:["Shedding","Claws","Accidents"], concern:"Can shrink or fade; stiff seams may be uncomfortable without padding."},
+      {name:"Denim", build:"Dense cotton or cotton-blend twill", hair:5, claw:5, clean:5, wash:"Yes", care:"Wash removable items cool; close fasteners; air-dry to limit shrinkage", uses:["Bedding","Throws","Covers"], priorities:["Shedding","Claws","Accidents"], concern:"Dark dye may transfer; heavy wet fabric needs thorough drying."},
+      {name:"Cotton twill", build:"Diagonal, medium-to-heavy cotton weave", hair:4, claw:4, clean:5, wash:"Yes", care:"Machine wash removable items per label; pretreat stains; dry fully", uses:["Bedding","Throws","Covers","Upholstery"], priorities:["Shedding","Claws","Accidents"], concern:"Absorbs liquid and odor; may shrink or wrinkle."},
+      {name:"Quilted cotton", build:"Woven cotton face with stitched batting", hair:3, claw:3, clean:5, wash:"Yes", care:"Wash gentle per label; dry completely through all layers", uses:["Bedding","Throws","Covers"], priorities:["Accidents","Comfort"], concern:"Stitching can snag; thick fill can retain moisture and odor."},
+      {name:"Terry cloth", build:"Cotton or blend with absorbent loops", hair:2, claw:2, clean:5, wash:"Yes", care:"Machine wash; use label-approved heat; dry completely", uses:["Bedding","Covers"], priorities:["Accidents"], concern:"Loops snag claws and trap hair; damaged loops can unravel."},
+      {name:"Performance velvet", build:"Dense, short synthetic pile on a tight base", hair:4, claw:4, clean:3, wash:"Sometimes", care:"Vacuum with the nap; blot promptly; follow upholstery code", uses:["Upholstery","Throws"], priorities:["Shedding","Claws","Comfort"], concern:"Pile pressure marks and water rings vary by finish."},
+      {name:"Chenille", build:"Soft yarn tufts on a woven or knitted base", hair:1, claw:2, clean:2, wash:"Sometimes", care:"Vacuum gently; blot by label; avoid hard brushing", uses:["Throws","Upholstery"], priorities:["Comfort"], concern:"Tufts trap hair and snag readily; vigorous cleaning distorts texture."},
+      {name:"Wool", build:"Natural protein fiber, woven or felted", hair:2, claw:4, clean:2, wash:"No", care:"Vacuum gently; blot; use wool-safe or professional cleaning", uses:["Throws","Rugs","Upholstery"], priorities:["Comfort"], concern:"Can felt, shrink, or hold odor if soaked; moth care may be needed."},
+      {name:"Jute", build:"Coarse plant-fiber weave", hair:1, claw:3, clean:1, wash:"No", care:"Vacuum dry; blot minimally; dry fast; follow rug maker guidance", uses:["Rugs"], priorities:[], concern:"Absorbs stains and odor; loops/fibers shed; poor choice for accidents or chewers."},
+      {name:"Wipe-clean vinyl", build:"PVC or polyurethane-coated surface on fabric backing", hair:5, claw:3, clean:5, wash:"No", care:"Wipe with label-approved mild solution; rinse residue; dry", uses:["Covers","Upholstery"], priorities:["Shedding","Accidents"], concern:"Claws can puncture; heat causes sticking/cracking; not breathable bedding."}
+    ];
+
+    const els = {
+      search: document.querySelector('#search'), use: document.querySelector('#useFilter'),
+      priority: document.querySelector('#priorityFilter'), wash: document.querySelector('#washFilter'),
+      sort: document.querySelector('#sortBy'), reset: document.querySelector('#reset'),
+      rows: document.querySelector('#fabricRows'), count: document.querySelector('#resultCount'),
+      empty: document.querySelector('#empty')
+    };
+
+    const overall = f => Math.round(((f.hair + f.claw + f.clean) / 3) * 10) / 10;
+    const stars = n => `<span class="stars" aria-label="${n} out of 5">${'★'.repeat(n)}<span class="off">${'★'.repeat(5-n)}</span></span>`;
+    const tags = items => items.map(x => `<span class="tag">${x}</span>`).join('');
+    const washClass = value => value === 'Yes' ? 'wash-yes' : value === 'No' ? 'wash-no' : 'wash-some';
+
+    function render() {
+      const q = els.search.value.trim().toLowerCase();
+      let view = fabrics.filter(f => {
+        const haystack = [f.name, f.build, f.care, f.concern, ...f.uses, ...f.priorities].join(' ').toLowerCase();
+        return (!q || haystack.includes(q)) &&
+          (els.use.value === 'all' || f.uses.includes(els.use.value)) &&
+          (els.priority.value === 'all' || f.priorities.includes(els.priority.value)) &&
+          (els.wash.value === 'all' || f.wash === els.wash.value);
+      });
+
+      const key = els.sort.value;
+      view.sort((a,b) => key === 'name' ? a.name.localeCompare(b.name) :
+        key === 'hair' ? b.hair - a.hair || overall(b)-overall(a) :
+        key === 'claw' ? b.claw - a.claw || overall(b)-overall(a) :
+        key === 'clean' ? b.clean - a.clean || overall(b)-overall(a) :
+        overall(b) - overall(a) || a.name.localeCompare(b.name));
+
+      els.rows.innerHTML = view.map(f => `<tr>
+        <td class="name">${f.name}<small>${f.build}</small></td>
+        <td><span class="score">${overall(f)}</span></td>
+        <td>${stars(f.hair)}</td><td>${stars(f.claw)}</td><td>${stars(f.clean)}</td>
+        <td><span class="tag ${washClass(f.wash)}">${f.wash}</span></td>
+        <td>${f.care}</td><td>${tags(f.uses)}</td><td>${f.concern}</td>
+      </tr>`).join('');
+      els.count.textContent = `Showing ${view.length} of ${fabrics.length} materials`;
+      els.empty.hidden = view.length !== 0;
+      document.querySelector('.table-scroll').hidden = view.length === 0;
+    }
+
+    [els.search, els.use, els.priority, els.wash, els.sort].forEach(el => el.addEventListener('input', render));
+    els.reset.addEventListener('click', () => {
+      els.search.value = ''; els.use.value = 'all'; els.priority.value = 'all';
+      els.wash.value = 'all'; els.sort.value = 'score'; render(); els.search.focus();
+    });
+    render();
+  </script>
+</body>
+</html>
